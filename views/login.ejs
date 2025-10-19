@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>เข้าสู่ระบบ</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body class="bg-gradient-to-br from-blue-50 to-indigo-100 min-h-screen flex items-center justify-center p-4">
+
+    <div class="bg-white rounded-2xl shadow-2xl w-full max-w-md overflow-hidden">
+        <!-- Header -->
+        <div class="bg-gradient-to-r from-blue-600 to-indigo-600 p-8 text-white">
+            <div class="flex justify-center mb-4">
+                <div class="bg-white/20 backdrop-blur-sm p-4 rounded-full">
+                    <i class="fas fa-lock text-5xl"></i>
+                </div>
+            </div>
+            <h1 id="formTitle" class="text-3xl font-bold text-center">เข้าสู่ระบบ</h1>
+            <p id="formSubtitle" class="text-center text-blue-100 mt-2">ยินดีต้อนรับกลับมา</p>
+        </div>
+
+        <!-- Form Container -->
+        <div class="p-8">
+            <!-- Alert Message -->
+            <div id="alertMessage" class="hidden mb-4 p-4 rounded-lg"></div>
+
+            <!-- Login Form -->
+            <div id="loginForm">
+                <div class="mb-4">
+                    <label class="block text-gray-700 text-sm font-semibold mb-2">ชื่อผู้ใช้</label>
+                    <div class="relative">
+                        <i class="fas fa-user absolute left-3 top-4 text-gray-400"></i>
+                        <input type="text" id="loginUsername"
+                            class="w-full pl-10 pr-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                            placeholder="username" />
+                    </div>
+                </div>
+
+                <div class="mb-6">
+                    <label class="block text-gray-700 text-sm font-semibold mb-2">รหัสผ่าน</label>
+                    <div class="relative">
+                        <i class="fas fa-lock absolute left-3 top-4 text-gray-400"></i>
+                        <input type="password" id="loginPassword"
+                            class="w-full pl-10 pr-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                            placeholder="••••••••" />
+                    </div>
+                </div>
+
+                <button onclick="handleLogin()"
+                    class="w-full bg-gradient-to-r from-blue-600 to-indigo-600 text-white py-3 rounded-lg font-semibold hover:from-blue-700 hover:to-indigo-700 transition-all duration-200 shadow-lg hover:shadow-xl">
+                    <i class="fas fa-sign-in-alt mr-2"></i>
+                    เข้าสู่ระบบ
+                </button>
+            </div>
+
+            <!-- Register Form -->
+            <div id="registerForm" class="hidden">
+                <div class="mb-4">
+                    <label class="block text-gray-700 text-sm font-semibold mb-2">ชื่อผู้ใช้</label>
+                    <div class="relative">
+                        <i class="fas fa-user absolute left-3 top-4 text-gray-400"></i>
+                        <input type="text" id="registerUsername"
+                            class="w-full pl-10 pr-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                            placeholder="username" />
+                    </div>
+                </div>
+
+                <div class="mb-4">
+                    <label class="block text-gray-700 text-sm font-semibold mb-2">รหัสผ่าน</label>
+                    <div class="relative">
+                        <i class="fas fa-lock absolute left-3 top-4 text-gray-400"></i>
+                        <input type="password" id="registerPassword"
+                            class="w-full pl-10 pr-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                            placeholder="••••••••" />
+                    </div>
+                </div>
+
+                <div class="mb-4">
+                    <label class="block text-gray-700 text-sm font-semibold mb-2">ชื่อ-นามสกุล</label>
+                    <div class="relative">
+                        <i class="fas fa-id-card absolute left-3 top-4 text-gray-400"></i>
+                        <input type="text" id="registerName"
+                            class="w-full pl-10 pr-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                            placeholder="ชื่อ-นามสกุล" />
+                    </div>
+                </div>
+
+                <div class="mb-4">
+                    <label class="block text-gray-700 text-sm font-semibold mb-2">อีเมล</label>
+                    <div class="relative">
+                        <i class="fas fa-envelope absolute left-3 top-4 text-gray-400"></i>
+                        <input type="email" id="registerEmail"
+                            class="w-full pl-10 pr-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                            placeholder="example@email.com" />
+                    </div>
+                </div>
+
+                <div class="mb-4">
+                    <label class="block text-gray-700 text-sm font-semibold mb-2">เบอร์โทรศัพท์</label>
+                    <div class="relative">
+                        <i class="fas fa-phone absolute left-3 top-4 text-gray-400"></i>
+                        <input type="tel" id="registerPhone"
+                            class="w-full pl-10 pr-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                            placeholder="0812345678" />
+                    </div>
+                </div>
+
+                <div class="mb-6">
+                    <label class="block text-gray-700 text-sm font-semibold mb-2">แผนก</label>
+                    <div class="relative">
+                        <i class="fas fa-building absolute left-3 top-4 text-gray-400"></i>
+                        <input type="text" id="registerDepartment"
+                            class="w-full pl-10 pr-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                            placeholder="แผนกของคุณ" />
+                    </div>
+                </div>
+
+                <button onclick="handleRegister()"
+                    class="w-full bg-gradient-to-r from-blue-600 to-indigo-600 text-white py-3 rounded-lg font-semibold hover:from-blue-700 hover:to-indigo-700 transition-all duration-200 shadow-lg hover:shadow-xl">
+                    <i class="fas fa-user-plus mr-2"></i>
+                    ลงทะเบียน
+                </button>
+            </div>
+
+            <!-- Toggle Button -->
+            <div class="mt-6 text-center">
+                <button id="toggleButton" onclick="toggleForm()"
+                    class="text-blue-600 hover:text-blue-700 font-semibold">
+                    ยังไม่มีบัญชี? ลงทะเบียน
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let isLogin = true;
+
+        function toggleForm() {
+            isLogin = !isLogin;
+            const loginForm = document.getElementById('loginForm');
+            const registerForm = document.getElementById('registerForm');
+            const formTitle = document.getElementById('formTitle');
+            const formSubtitle = document.getElementById('formSubtitle');
+            const toggleButton = document.getElementById('toggleButton');
+            const alertMessage = document.getElementById('alertMessage');
+
+            // Hide alert when switching
+            alertMessage.classList.add('hidden');
+
+            if (isLogin) {
+                loginForm.classList.remove('hidden');
+                registerForm.classList.add('hidden');
+                formTitle.textContent = 'เข้าสู่ระบบ';
+                formSubtitle.textContent = 'ยินดีต้อนรับกลับมา';
+                toggleButton.textContent = 'ยังไม่มีบัญชี? ลงทะเบียน';
+            } else {
+                loginForm.classList.add('hidden');
+                registerForm.classList.remove('hidden');
+                formTitle.textContent = 'ลงทะเบียน';
+                formSubtitle.textContent = 'สร้างบัญชีใหม่';
+                toggleButton.textContent = 'มีบัญชีแล้ว? เข้าสู่ระบบ';
+            }
+        }
+
+        function showAlert(message, type) {
+            const alertMessage = document.getElementById('alertMessage');
+            alertMessage.classList.remove('hidden');
+
+            if (type === 'success') {
+                alertMessage.className = 'mb-4 p-4 rounded-lg bg-green-50 text-green-700 border border-green-200';
+            } else {
+                alertMessage.className = 'mb-4 p-4 rounded-lg bg-red-50 text-red-700 border border-red-200';
+            }
+
+            alertMessage.textContent = message;
+        }
+
+        async function handleLogin() {
+            const username = document.getElementById('loginUsername').value;
+            const password = document.getElementById('loginPassword').value;
+
+            if (!username || !password) {
+                showAlert('กรุณากรอกข้อมูลให้ครบถ้วน', 'error');
+                return;
+            }
+
+            try {
+                const response = await fetch('/api/auth/login', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({ username, password })
+                });
+
+                const data = await response.json();
+
+                if (response.ok) {
+                    showAlert('เข้าสู่ระบบสำเร็จ!', 'success');
+                    // เก็บ token
+                    localStorage.setItem('token', data.token);
+                    localStorage.setItem('user', JSON.stringify(data.user));
+
+                    // Redirect หลังจาก 1 วินาที
+                    setTimeout(() => {
+                        window.location.href = '/dashboard';
+                    }, 1000);
+                } else {
+                    showAlert(data.message || 'เข้าสู่ระบบไม่สำเร็จ', 'error');
+                }
+            } catch (error) {
+                showAlert('เกิดข้อผิดพลาด กรุณาลองใหม่อีกครั้ง', 'error');
+            }
+        }
+
+        async function handleRegister() {
+            const username = document.getElementById('registerUsername').value;
+            const password = document.getElementById('registerPassword').value;
+            const name = document.getElementById('registerName').value;
+            const email = document.getElementById('registerEmail').value;
+            const phone = document.getElementById('registerPhone').value;
+            const department = document.getElementById('registerDepartment').value;
+
+            if (!username || !password || !name || !email) {
+                showAlert('กรุณากรอกข้อมูลที่จำเป็นให้ครบถ้วน', 'error');
+                return;
+            }
+
+            try {
+                const response = await fetch('/api/auth/register', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        username,
+                        password,
+                        name,
+                        email,
+                        phone,
+                        department
+                    })
+                });
+
+                const data = await response.json();
+
+                if (response.ok) {
+                    showAlert('ลงทะเบียนสำเร็จ!', 'success');
+                    // เก็บ token
+                    localStorage.setItem('token', data.token);
+                    localStorage.setItem('user', JSON.stringify(data.user));
+
+                    // Redirect หลังจาก 1 วินาที
+                    setTimeout(() => {
+                        window.location.href = '/dashboard';
+                    }, 1000);
+                } else {
+                    showAlert(data.message || 'ลงทะเบียนไม่สำเร็จ', 'error');
+                }
+            } catch (error) {
+                showAlert('เกิดข้อผิดพลาด กรุณาลองใหม่อีกครั้ง', 'error');
+            }
+        }
+
+        // Handle Enter key
+        document.addEventListener('keypress', function (e) {
+            if (e.key === 'Enter') {
+                if (isLogin) {
+                    handleLogin();
+                } else {
+                    handleRegister();
+                }
+            }
+        });
+    </script>
+
+</body>
+
+</html>
