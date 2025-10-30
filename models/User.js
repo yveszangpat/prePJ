@@ -8,13 +8,11 @@ const UserSchema = new mongoose.Schema({
   phone: String,
   role: {
     type: String,
-    enum: ['technician', 'admin'],
-    default: 'technician'
+    enum: ['user', 'technician', 'admin'],
+    default: 'user'
   },
-  department: String,
-  specialization: String, // ความเชี่ยวชาญ เช่น ไฟฟ้า, ประปา, คอมพิวเตอร์
-  isActive: { type: Boolean, default: true }, // สถานะการทำงาน
-  createdAt: { type: Date, default: Date.now }
+  createdAt: { type: Date, default: Date.now },
+  updatedAt: { type: Date, default: Date.now }
 });
 
 module.exports = mongoose.model('User', UserSchema);

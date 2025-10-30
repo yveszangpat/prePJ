@@ -3,7 +3,7 @@ const mongoose = require('mongoose');
 const RepairStatusSchema = new mongoose.Schema({
   statusName: {
     type: String,
-    enum: ['รอดำเนินการ', 'กำลังดำเนินการ', 'ซ่อมเสร็จแล้ว', 'ยกเลิก'],
+    enum: ['รอดำเนินการ', 'กำลังดำเนินการ', 'เสร็จสิ้น'],
     default: 'รอดำเนินการ',
   },
   updatedAt: { type: Date, default: Date.now }

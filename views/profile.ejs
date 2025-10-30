@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>โปรไฟล์ผู้ใช้</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&display=swap');
+
+        body {
+            font-family: 'Kanit', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px 0;
+            padding-top: 120px;
+        }
+
+        .navbar {
+            background: rgba(255, 255, 255, 0.95) !important;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+        }
+
+        .navbar-brand {
+            font-size: 1.5rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #f6b93b 0%, #e58e26 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .profile-container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .profile-card {
+            background: white;
+            border-radius: 25px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+            animation: slideUp 0.6s ease-out;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .profile-header {
+            background: linear-gradient(135deg, #f6b93b 0%, #e58e26 100%);
+            padding: 40px 30px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .profile-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320"><path fill="rgba(255,255,255,0.1)" d="M0,96L48,112C96,128,192,160,288,160C384,160,480,128,576,122.7C672,117,768,139,864,138.7C960,139,1056,117,1152,106.7C1248,96,1344,96,1392,96L1440,96L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path></svg>') no-repeat bottom;
+            background-size: cover;
+        }
+
+        .profile-avatar {
+            width: 120px;
+            height: 120px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            position: relative;
+            z-index: 1;
+        }
+
+        .profile-avatar i {
+            font-size: 4rem;
+            color: #f6b93b;
+        }
+
+        .profile-name {
+            color: white;
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin: 0;
+            position: relative;
+            z-index: 1;
+        }
+
+        .profile-role {
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 1rem;
+            margin-top: 5px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .profile-body {
+            padding: 40px 35px;
+        }
+
+        .section-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #333;
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .section-title i {
+            width: 35px;
+            height: 35px;
+            background: linear-gradient(135deg, #f6b93b 0%, #e58e26 100%);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1rem;
+        }
+
+        .form-label {
+            font-weight: 600;
+            color: #555;
+            margin-bottom: 10px;
+            font-size: 0.95rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .form-label i {
+            color: #f6b93b;
+            font-size: 1rem;
+        }
+
+        .input-group {
+            margin-bottom: 25px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            border-radius: 15px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .input-group:focus-within {
+            box-shadow: 0 4px 20px rgba(246, 185, 59, 0.3);
+            transform: translateY(-2px);
+        }
+
+        .input-group-text {
+            background: linear-gradient(135deg, #fff3e0 0%, #ffe0b2 100%);
+            border: none;
+            color: #e58e26;
+            font-size: 1.1rem;
+            padding: 12px 15px;
+        }
+
+        .form-control {
+            border: none;
+            padding: 12px 15px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .form-control:focus {
+            box-shadow: none;
+            background-color: #fff;
+        }
+
+        .form-control:disabled {
+            background-color: #f8f9fa;
+            color: #6c757d;
+        }
+
+        .btn-update {
+            background: linear-gradient(135deg, #f6b93b 0%, #e58e26 100%);
+            border: none;
+            font-weight: 600;
+            padding: 14px 40px;
+            border-radius: 15px;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(246, 185, 59, 0.4);
+            position: relative;
+            overflow: hidden;
+            color: white;
+        }
+
+        .btn-update::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.2);
+            transition: all 0.4s ease;
+        }
+
+        .btn-update:hover::before {
+            left: 100%;
+        }
+
+        .btn-update:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 25px rgba(246, 185, 59, 0.6);
+            color: white;
+        }
+
+        .btn-back {
+            background: white;
+            border: 2px solid #dee2e6;
+            font-weight: 600;
+            padding: 14px 40px;
+            border-radius: 15px;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            color: #6c757d;
+        }
+
+        .btn-back:hover {
+            background: #f8f9fa;
+            border-color: #adb5bd;
+            transform: translateY(-3px);
+            color: #495057;
+        }
+
+        .alert {
+            border: none;
+            border-radius: 15px;
+            padding: 15px 20px;
+            font-weight: 500;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            animation: slideDown 0.4s ease-out;
+            margin-bottom: 25px;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .alert-success {
+            background: linear-gradient(135deg, #d4edda 0%, #c3e6cb 100%);
+            color: #155724;
+        }
+
+        .info-note {
+            background: linear-gradient(135deg, #fff3cd 0%, #ffe69c 100%);
+            border-left: 4px solid #ffc107;
+            padding: 15px 20px;
+            border-radius: 10px;
+            margin-top: 20px;
+            font-size: 0.9rem;
+        }
+
+        .info-note i {
+            color: #ff9800;
+            margin-right: 10px;
+        }
+
+        @media (max-width: 768px) {
+            .profile-body {
+                padding: 30px 20px;
+            }
+
+            .profile-header {
+                padding: 30px 20px;
+            }
+
+            .profile-avatar {
+                width: 100px;
+                height: 100px;
+            }
+
+            .profile-avatar i {
+                font-size: 3rem;
+            }
+
+            .profile-name {
+                font-size: 1.5rem;
+            }
+
+            .btn-update,
+            .btn-back {
+                width: 100%;
+                margin-bottom: 10px;
+            }
+
+            .navbar {
+                background: rgba(255, 255, 255, 0.95) !important;
+                backdrop-filter: blur(10px);
+                box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+                position: relative;
+                z-index: 1000;
+            }
+
+            .navbar-brand {
+                font-size: 1.5rem;
+                font-weight: 700;
+                background: linear-gradient(135deg, #f6b93b 0%, #e58e26 100%);
+                -webkit-background-clip: text;
+                -webkit-text-fill-color: transparent;
+                background-clip: text;
+            }
+
+            .dropdown-toggle {
+                background: linear-gradient(135deg, #f6b93b 0%, #e58e26 100%);
+                border: none;
+                font-weight: 600;
+                padding: 10px 25px;
+                border-radius: 25px;
+                box-shadow: 0 4px 15px rgba(246, 185, 59, 0.4);
+                transition: all 0.3s ease;
+            }
+
+            .dropdown-toggle:hover {
+                transform: translateY(-2px);
+                box-shadow: 0 6px 20px rgba(246, 185, 59, 0.6);
+            }
+
+            .dropdown-menu {
+                border: none;
+                border-radius: 15px;
+                box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+                padding: 10px;
+                margin-top: 10px;
+            }
+
+            .dropdown-item {
+                border-radius: 10px;
+                padding: 10px 20px;
+                margin: 5px 0;
+                transition: all 0.3s ease;
+                font-weight: 500;
+            }
+
+            .dropdown-item:hover {
+                background: linear-gradient(135deg, #f6b93b 0%, #e58e26 100%);
+                color: white;
+                transform: translateX(5px);
+            }
+        }
+    </style>
+
+<body class="bg-light">
+
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-light">
+        <div class="container d-flex justify-content-between align-items-center">
+
+            <!-- แบรนด์ด้านซ้าย -->
+            <a class="navbar-brand" href="#">
+                <i class="fas fa-tools me-2"></i>ระบบแจ้งซ่อม
+            </a>
+
+            <!-- เมนูตรงกลาง -->
+            <div class="d-flex gap-3">
+                <a href="/user/status" class="btn btn-outline-primary">
+                    <i class="fas fa-info-circle me-1"></i>ดูสถานะ
+                </a>
+                <a href="/user/repair" class="btn btn-outline-success">
+                    <i class="fas fa-wrench me-1"></i>แจ้งซ่อม
+                </a>
+            </div>
+
+            <!-- ปุ่มออกจากระบบ + โปรไฟล์ด้านขวา -->
+            <div class="d-flex align-items-center gap-2">
+                <a href="/" class="btn btn-warning text-white">
+                    <i class="fas fa-sign-out-alt me-1"></i>ล็อกเอาต์
+                </a>
+                <a href="/user/profile" class="btn btn-light">
+                    <i class="fas fa-user-circle fa-2x text-secondary"></i>
+                </a>
+            </div>
+
+        </div>
+    </nav>
+
+
+
+    <div class="container profile-container">
+        <div class="profile-card">
+            <!-- Profile Header -->
+            <div class="profile-header">
+                <div class="profile-avatar">
+                    <i class="fas fa-user"></i>
+                </div>
+                <h3 class="profile-name">
+                    <%= user.name %>
+                </h3>
+                <p class="profile-role"><i class="fas fa-id-badge me-2"></i>ผู้ใช้งานระบบ</p>
+            </div>
+
+            <!-- Profile Body -->
+            <div class="profile-body">
+                <% if (alert) { %>
+                    <div class="alert alert-success">
+                        <i class="fas fa-check-circle me-2"></i>
+                        <%= alert %>
+                    </div>
+                    <% } %>
+
+                        <div class="section-title">
+                            <i class="fas fa-edit"></i>
+                            แก้ไขข้อมูลส่วนตัว
+                        </div>
+
+                        <form method="POST" action="/user/profile">
+                            <div class="row">
+                                <div class="col-md-12">
+                                    <label class="form-label">
+                                        <i class="fas fa-user"></i>ชื่อผู้ใช้
+                                    </label>
+                                    <div class="input-group">
+                                        <span class="input-group-text">
+                                            <i class="fas fa-at"></i>
+                                        </span>
+                                        <input type="text" class="form-control" value="<%= user.username %>" disabled>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-12">
+                                    <label class="form-label">
+                                        <i class="fas fa-id-card"></i>ชื่อ-นามสกุล
+                                    </label>
+                                    <div class="input-group">
+                                        <span class="input-group-text">
+                                            <i class="fas fa-id-card"></i>
+                                        </span>
+                                        <input type="text" name="name" class="form-control" value="<%= user.name %>"
+                                            placeholder="กรอกชื่อ-นามสกุล" required>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-12">
+                                    <label class="form-label">
+                                        <i class="fas fa-envelope"></i>อีเมล
+                                    </label>
+                                    <div class="input-group">
+                                        <span class="input-group-text">
+                                            <i class="fas fa-envelope"></i>
+                                        </span>
+                                        <input type="email" name="email" class="form-control" value="<%= user.email %>"
+                                            placeholder="example@email.com" required>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-12">
+                                    <label class="form-label">
+                                        <i class="fas fa-phone"></i>เบอร์โทรศัพท์
+                                    </label>
+                                    <div class="input-group">
+                                        <span class="input-group-text">
+                                            <i class="fas fa-phone"></i>
+                                        </span>
+                                        <input type="tel" name="phone" class="form-control" value="<%= user.phone %>"
+                                            placeholder="0812345678">
+                                    </div>
+                                </div>
+
+                                <div class="col-md-12">
+                                    <label class="form-label">
+                                        <i class="fas fa-lock"></i>รหัสผ่านใหม่
+                                    </label>
+                                    <div class="input-group">
+                                        <span class="input-group-text">
+                                            <i class="fas fa-lock"></i>
+                                        </span>
+                                        <input type="password" name="password" class="form-control"
+                                            placeholder="กรอกรหัสผ่านใหม่ (ถ้าต้องการเปลี่ยน)">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="info-note">
+                                <i class="fas fa-info-circle"></i>
+                                <strong>หมายเหตุ:</strong> หากไม่ต้องการเปลี่ยนรหัสผ่าน ให้เว้นช่องรหัสผ่านไว้
+                            </div>
+
+                            <div class="d-flex gap-3 mt-4">
+                                <button type="submit" class="btn btn-update">
+                                    <i class="fas fa-save me-2"></i>บันทึกการเปลี่ยนแปลง
+                                </button>
+                                <a href="/user/repair" class="btn btn-back">
+                                    <i class="fas fa-arrow-left me-2"></i>กลับ
+                                </a>
+                            </div>
+                        </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Add smooth focus animation to inputs
+        document.querySelectorAll('.form-control').forEach(input => {
+            input.addEventListener('focus', function () {
+                this.parentElement.style.transform = 'scale(1.01)';
+            });
+
+            input.addEventListener('blur', function () {
+                this.parentElement.style.transform = 'scale(1)';
+            });
+        });
+
+        // Auto hide alert after 5 seconds
+        const alert = document.querySelector('.alert');
+        if (alert) {
+            setTimeout(() => {
+                alert.style.animation = 'slideUp 0.4s ease-out reverse';
+                setTimeout(() => {
+                    alert.style.display = 'none';
+                }, 400);
+            }, 5000);
+        }
+    </script>
+</body>
+
+</html>

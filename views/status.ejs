@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>สถานะงานของฉัน</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&display=swap');
+
+        body {
+            font-family: 'Kanit', sans-serif;
+            background: linear-gradient(135deg, #68a5eb 0%, #2e59ae 100%);
+            min-height: 100vh;
+            padding-top: 100px;
+        }
+
+        .navbar {
+            background: rgba(255, 255, 255, 0.95) !important;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+        }
+
+        .navbar-brand {
+            font-size: 1.5rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #f6b93b 0%, #e58e26 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .main-container {
+            background-color: #f8f9fa;
+            border-radius: 20px;
+            padding: 30px;
+            margin-top: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .repair-card {
+            border: none;
+            border-radius: 15px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            height: 100%;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            background: white;
+        }
+
+        .repair-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        .card-header-custom {
+            background: linear-gradient(135deg, #1168cb 0%, #5594ff 100%);
+            color: white;
+            padding: 15px 20px;
+            font-weight: 600;
+        }
+
+        .status-pending {
+            background: linear-gradient(135deg, #ffc107 0%, #ff9800 100%);
+            color: white;
+            padding: 6px 15px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            display: inline-block;
+        }
+
+        .status-complete {
+            background: linear-gradient(135deg, #28a745 0%, #82c91e 100%);
+            color: white;
+            padding: 6px 15px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            display: inline-block;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 40px 20px;
+            color: #6c757d;
+        }
+
+        .empty-state i {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            opacity: 0.3;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-light">
+        <div class="container d-flex justify-content-between align-items-center">
+
+            <!-- แบรนด์ด้านซ้าย -->
+            <a class="navbar-brand" href="#">
+                <i class="fas fa-tools me-2"></i>ระบบแจ้งซ่อม
+            </a>
+
+            <!-- เมนูตรงกลาง -->
+            <div class="d-flex gap-3">
+                <a href="/user/status" class="btn btn-outline-primary">
+                    <i class="fas fa-info-circle me-1"></i>ดูสถานะ
+                </a>
+                <a href="/user/repair" class="btn btn-outline-success">
+                    <i class="fas fa-wrench me-1"></i>แจ้งซ่อม
+                </a>
+            </div>
+
+            <!-- ปุ่มออกจากระบบ + โปรไฟล์ด้านขวา -->
+            <div class="d-flex align-items-center gap-2">
+                <a href="/" class="btn btn-warning text-white">
+                    <i class="fas fa-sign-out-alt me-1"></i>ล็อกเอาต์
+                </a>
+                <a href="/user/profile" class="btn btn-light">
+                    <i class="fas fa-user-circle fa-2x text-secondary"></i>
+                </a>
+            </div>
+
+        </div>
+    </nav>
+
+    <div class="container main-container">
+
+        <!-- งานรอดำเนินการ -->
+        <h3 class="fw-bold mb-3"><i class="fas fa-hourglass-start me-2 text-warning"></i>งานรอดำเนินการ</h3>
+        <% if (!pending || pending.length===0) { %>
+            <div class="empty-state"><i class="fas fa-inbox"></i>
+                <h5>ไม่มีงานรอดำเนินการ</h5>
+            </div>
+            <% } else { %>
+                <div class="row g-4 mb-5">
+                    <% pending.forEach(req=> { %>
+                        <div class="col-md-6 col-lg-4">
+                            <div class="card repair-card">
+                                <div class="card-header-custom">
+                                    <i class="fas fa-screwdriver-wrench me-2"></i>
+                                    <%= req.repairDetail?.item_name || '-' %>
+                                </div>
+                                <div class="card-body p-3">
+                                    <p class="mb-2"><strong>อาคาร:</strong>
+                                        <%= req.repairDetail?.building_name || '-' %>
+                                    </p>
+                                    <p class="mb-2"><strong>ห้อง:</strong>
+                                        <%= req.repairDetail?.room || '-' %>
+                                    </p>
+                                    <p class="mb-2"><strong>ปัญหา:</strong>
+                                        <%= req.repairDetail?.problem_description || '-' %>
+                                    </p>
+                                    <p class="mb-2"><strong>วันที่แจ้ง:</strong>
+                                        <%= new Date(req.requestDate).toLocaleDateString('th-TH') %>
+                                    </p>
+                                    <span class="status-pending"><i class="fas fa-clock me-1"></i>รอดำเนินการ</span>
+                                </div>
+                            </div>
+                        </div>
+                        <% }) %>
+                </div>
+                <% } %>
+
+                    <!-- งานกำลังดำเนินการ -->
+                    <h3 class="fw-bold mb-3"><i class="fas fa-spinner me-2 text-primary"></i>งานกำลังดำเนินการ</h3>
+                    <% if (!inProgress || inProgress.length===0) { %>
+                        <div class="empty-state"><i class="fas fa-inbox"></i>
+                            <h5>ไม่มีงานกำลังดำเนินการ</h5>
+                        </div>
+                        <% } else { %>
+                            <div class="row g-4 mb-5">
+                                <% inProgress.forEach(req=> { %>
+                                    <div class="col-md-6 col-lg-4">
+                                        <div class="card repair-card">
+                                            <div class="card-header-custom"
+                                                style="background: linear-gradient(135deg,#1168cb 0%,#5594ff 100%);">
+                                                <i class="fas fa-spinner me-2"></i>
+                                                <%= req.repairDetail?.item_name || '-' %>
+                                            </div>
+                                            <div class="card-body p-3">
+                                                <p class="mb-2"><strong>อาคาร:</strong>
+                                                    <%= req.repairDetail?.building_name || '-' %>
+                                                </p>
+                                                <p class="mb-2"><strong>ห้อง:</strong>
+                                                    <%= req.repairDetail?.room || '-' %>
+                                                </p>
+                                                <p class="mb-2"><strong>ปัญหา:</strong>
+                                                    <%= req.repairDetail?.problem_description || '-' %>
+                                                </p>
+                                                <p class="mb-2"><strong>วันที่แจ้ง:</strong>
+                                                    <%= new Date(req.requestDate).toLocaleDateString('th-TH') %>
+                                                </p>
+                                                <span class="status-pending"><i
+                                                        class="fas fa-spinner me-1"></i>กำลังดำเนินการ</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <% }) %>
+                            </div>
+                            <% } %>
+
+                                <!-- งานเสร็จสิ้น -->
+                                <h3 class="fw-bold mb-3"><i
+                                        class="fas fa-check-circle me-2 text-success"></i>งานเสร็จสิ้น</h3>
+                                <% if (!completed || completed.length===0) { %>
+                                    <div class="empty-state"><i class="fas fa-inbox"></i>
+                                        <h5>ไม่มีงานเสร็จสิ้น</h5>
+                                    </div>
+                                    <% } else { %>
+                                        <div class="row g-4">
+                                            <% completed.forEach(req=> { %>
+                                                <div class="col-md-6 col-lg-4">
+                                                    <div class="card repair-card">
+                                                        <div class="card-header-custom"
+                                                            style="background: linear-gradient(135deg,#28a745 0%,#82c91e 100%);">
+                                                            <i class="fas fa-check me-2"></i>
+                                                            <%= req.repairDetail?.item_name || '-' %>
+                                                        </div>
+                                                        <div class="card-body p-3">
+                                                            <p class="mb-2"><strong>อาคาร:</strong>
+                                                                <%= req.repairDetail?.building_name || '-' %>
+                                                            </p>
+                                                            <p class="mb-2"><strong>ห้อง:</strong>
+                                                                <%= req.repairDetail?.room || '-' %>
+                                                            </p>
+                                                            <p class="mb-2"><strong>ปัญหา:</strong>
+                                                                <%= req.repairDetail?.problem_description || '-' %>
+                                                            </p>
+                                                            <p class="mb-2"><strong>วันที่แจ้ง:</strong>
+                                                                <%= new
+                                                                    Date(req.requestDate).toLocaleDateString('th-TH') %>
+                                                            </p>
+                                                            <span class="status-complete">เสร็จสิ้น</span>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <% }) %>
+                                        </div>
+                                        <% } %>
+
+    </div>
+</body>
+
+</html>

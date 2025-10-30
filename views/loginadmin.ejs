@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>เข้าสู่ระบบ / ลงทะเบียน</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Kanit', sans-serif;
+            background: linear-gradient(135deg, #ea66e3 0%, #764ba2 100%);
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        
+        .navbar {
+            background: rgba(255, 255, 255, 0.95) !important;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            position: relative;
+            z-index: 1000;
+        }
+
+        .navbar-brand {
+            font-size: 1.5rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #f6b93b 0%, #e58e26 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .dropdown-toggle {
+            background: linear-gradient(135deg, #f6b93b 0%, #e58e26 100%);
+            border: none;
+            font-weight: 600;
+            padding: 10px 25px;
+            border-radius: 25px;
+            box-shadow: 0 4px 15px rgba(246, 185, 59, 0.4);
+            transition: all 0.3s ease;
+        }
+
+        .dropdown-toggle:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(246, 185, 59, 0.6);
+        }
+
+        .dropdown-menu {
+            border: none;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+            padding: 10px;
+            margin-top: 10px;
+        }
+
+        .dropdown-item {
+            border-radius: 10px;
+            padding: 10px 20px;
+            margin: 5px 0;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+
+        .dropdown-item:hover {
+            background: linear-gradient(135deg, #f6b93b 0%, #e58e26 100%);
+            color: white;
+            transform: translateX(5px);
+        }
+
+        .main-container {
+            position: relative;
+            z-index: 1;
+            min-height: calc(100vh - 80px);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 40px 20px;
+        }
+
+        .card {
+            border: none;
+            border-radius: 25px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(10px);
+            background: rgba(255, 255, 255, 0.98);
+            overflow: hidden;
+            max-width: 500px;
+            width: 100%;
+            animation: slideUp 0.6s ease-out;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .card-header {
+            background: linear-gradient(135deg, #f6b93b 0%, #e58e26 100%);
+            color: white;
+            border: none;
+            padding: 40px 30px 30px;
+            text-align: center;
+            position: relative;
+        }
+
+        .card-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320"><path fill="rgba(255,255,255,0.1)" d="M0,96L48,112C96,128,192,160,288,160C384,160,480,128,576,122.7C672,117,768,139,864,138.7C960,139,1056,117,1152,106.7C1248,96,1344,96,1392,96L1440,96L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path></svg>') no-repeat bottom;
+            background-size: cover;
+            opacity: 0.3;
+        }
+
+        .lock-icon {
+            width: 80px;
+            height: 80px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.05);
+            }
+        }
+
+        .lock-icon i {
+            font-size: 2.5rem;
+        }
+
+        .card-header h3 {
+            font-weight: 700;
+            font-size: 2rem;
+            margin-bottom: 10px;
+            position: relative;
+        }
+
+        .card-header small {
+            opacity: 0.95;
+            font-weight: 400;
+            position: relative;
+        }
+
+        .card-body {
+            padding: 40px 35px;
+        }
+
+        .form-label {
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 0.95rem;
+        }
+
+        .input-group {
+            margin-bottom: 20px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            border-radius: 15px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .input-group:focus-within {
+            box-shadow: 0 4px 20px rgba(246, 185, 59, 0.3);
+            transform: translateY(-2px);
+        }
+
+        .input-group-text {
+            background: linear-gradient(135deg, #fff3e0 0%, #ffe0b2 100%);
+            border: none;
+            color: #e58e26;
+            font-size: 1.1rem;
+            padding: 12px 15px;
+        }
+
+        .form-control {
+            border: none;
+            padding: 12px 15px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .form-control:focus {
+            box-shadow: none;
+            background-color: #fff;
+        }
+
+        .btn-warning {
+            background: linear-gradient(135deg, #f6b93b 0%, #e58e26 100%);
+            border: none;
+            font-weight: 600;
+            padding: 14px;
+            border-radius: 15px;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(246, 185, 59, 0.4);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-warning::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.2);
+            transition: all 0.4s ease;
+        }
+
+        .btn-warning:hover::before {
+            left: 100%;
+        }
+
+        .btn-warning:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 25px rgba(246, 185, 59, 0.6);
+        }
+
+        .btn-warning:active {
+            transform: translateY(-1px);
+        }
+
+        .toggle-section {
+            text-align: center;
+            padding: 20px;
+            margin-top: 10px;
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            border-radius: 15px;
+        }
+
+        .toggle-btn {
+            font-weight: 600;
+            color: #e58e26;
+            cursor: pointer;
+            text-decoration: none;
+            position: relative;
+            display: inline-block;
+            transition: all 0.3s ease;
+        }
+
+        .toggle-btn::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(135deg, #f6b93b 0%, #e58e26 100%);
+            transition: width 0.3s ease;
+        }
+
+        .toggle-btn:hover {
+            color: #f6b93b;
+        }
+
+        .toggle-btn:hover::after {
+            width: 100%;
+        }
+
+        .alert {
+            border: none;
+            border-radius: 15px;
+            padding: 15px 20px;
+            font-weight: 500;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            animation: slideDown 0.3s ease-out;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .form-transition {
+            animation: fadeIn 0.4s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: scale(0.95);
+            }
+
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 576px) {
+            .card {
+                border-radius: 20px;
+                margin: 20px;
+            }
+
+            .card-header {
+                padding: 30px 20px 20px;
+            }
+
+            .card-header h3 {
+                font-size: 1.6rem;
+            }
+
+            .lock-icon {
+                width: 60px;
+                height: 60px;
+            }
+
+            .lock-icon i {
+                font-size: 2rem;
+            }
+
+            .card-body {
+                padding: 30px 25px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-light">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <i class="fas fa-tools me-2"></i>ระบบแจ้งซ่อม
+            </a>
+
+            <div class="d-flex">
+                <div class="dropdown">
+                    <button class="btn btn-warning dropdown-toggle" type="button" id="loginDropdown"
+                        data-bs-toggle="dropdown" aria-expanded="false">
+                        <i class="fas fa-sign-in-alt me-2"></i>เข้าสู่ระบบ
+                    </button>
+                    <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="loginDropdown">
+                        <li><a class="dropdown-item" href="/user/login">
+                                <i class="fas fa-user me-2"></i>เข้าสู่ระบบผู้แจ้ง
+                            </a></li>
+                        <li><a class="dropdown-item" href="/technician/logintech">
+                                <i class="fas fa-user-cog me-2"></i>เข้าสู่ระบบช่าง
+                            </a></li>
+                        <li><a class="dropdown-item" href="/admin/loginadmin">
+                                <i class="fas fa-user-shield me-2"></i>เข้าสู่ระบบแอดมิน
+                            </a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </nav>
+    <% if (typeof alert !=='undefined' && alert) { %>
+        <div class="alert alert-danger alert-dismissible fade show mt-4" role="alert">
+            <i class="fas fa-exclamation-triangle me-2"></i>
+            <%= alert %>
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+        <% } %>
+    <!-- Main Container -->
+    <div class="main-container">
+        <div class="card">
+            <div class="card-header">
+                <div class="lock-icon">
+                    <i class="fas fa-lock"></i>
+                </div>
+                <h3 id="formTitle">เข้าสู่ระบบ</h3>
+                <small id="formSubtitle">กรุณากรอกข้อมูลของคุณเพื่อเข้าใช้งาน</small>
+            </div>
+            <div class="card-body">
+                <div id="alertMessage" class="alert d-none"></div>
+
+                <!-- Login Form -->
+                <form id="loginForm" class="form-transition" action="" method="POST">
+                    <div class="mb-3">
+                        <label for="loginUsername" class="form-label">
+                            <i class="fas fa-user me-2"></i>ชื่อผู้ใช้
+                        </label>
+                        <div class="input-group">
+                            <span class="input-group-text"><i class="fas fa-user"></i></span>
+                            <input type="text" name="username" id="loginUsername" class="form-control"
+                                placeholder="กรอกชื่อผู้ใช้" required>
+                        </div>
+                    </div>
+
+                    <div class="mb-4">
+                        <label for="loginPassword" class="form-label">
+                            <i class="fas fa-lock me-2"></i>รหัสผ่าน
+                        </label>
+                        <div class="input-group">
+                            <span class="input-group-text"><i class="fas fa-lock"></i></span>
+                            <input type="password" name="password" id="loginPassword" class="form-control"
+                                placeholder="กรอกรหัสผ่าน" required>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-warning w-100">
+                        <i class="fas fa-sign-in-alt me-2"></i>เข้าสู่ระบบ
+                    </button>
+                </form>
+
+                <!-- Register Form -->
+                <form id="registerForm" class="d-none form-transition" action="/user/register" method="POST">
+                    <div class="mb-3">
+                        <label for="regUsername" class="form-label">
+                            <i class="fas fa-user me-2"></i>ชื่อผู้ใช้
+                        </label>
+                        <div class="input-group">
+                            <span class="input-group-text"><i class="fas fa-user"></i></span>
+                            <input type="text" name="username" id="regUsername" class="form-control"
+                                placeholder="กรอกชื่อผู้ใช้" required>
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <label for="regName" class="form-label">
+                            <i class="fas fa-id-card me-2"></i>ชื่อ-นามสกุล
+                        </label>
+                        <div class="input-group">
+                            <span class="input-group-text"><i class="fas fa-id-card"></i></span>
+                            <input type="text" name="name" id="regName" class="form-control"
+                                placeholder="กรอกชื่อ-นามสกุล" required>
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <label for="regEmail" class="form-label">
+                            <i class="fas fa-envelope me-2"></i>อีเมล
+                        </label>
+                        <div class="input-group">
+                            <span class="input-group-text"><i class="fas fa-envelope"></i></span>
+                            <input type="email" name="email" id="regEmail" class="form-control"
+                                placeholder="example@email.com" required>
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <label for="regPassword" class="form-label">
+                            <i class="fas fa-lock me-2"></i>รหัสผ่าน
+                        </label>
+                        <div class="input-group">
+                            <span class="input-group-text"><i class="fas fa-lock"></i></span>
+                            <input type="password" name="password" id="regPassword" class="form-control"
+                                placeholder="กรอกรหัสผ่าน" required>
+                        </div>
+                    </div>
+                    <div class="mb-4">
+                        <label for="regPhone" class="form-label">
+                            <i class="fas fa-phone me-2"></i>เบอร์โทรศัพท์
+                        </label>
+                        <div class="input-group">
+                            <span class="input-group-text"><i class="fas fa-phone"></i></span>
+                            <input type="tel" name="phone" id="regPhone" class="form-control" placeholder="0812345678">
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-warning w-100">
+                        <i class="fas fa-user-plus me-2"></i>ลงทะเบียน
+                    </button>
+                </form>
+
+                <div class="toggle-section">
+                    <span id="toggleButton" class="toggle-btn">
+                        ยังไม่มีบัญชี? <strong>ลงทะเบียน</strong>
+                    </span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // กำหนด action login ตาม role
+        const path = window.location.pathname;
+        const loginForm = document.getElementById('loginForm');
+
+        if (path.includes('/admin/loginadmin')) loginForm.action = '/admin/login';
+        else if (path.includes('/technician/logintech')) loginForm.action = '/technician/login';
+        else loginForm.action = '/user/login';
+
+
+        // Add input focus animation
+        document.querySelectorAll('.form-control').forEach(input => {
+            input.addEventListener('focus', function () {
+                this.parentElement.style.transform = 'scale(1.02)';
+            });
+
+            input.addEventListener('blur', function () {
+                this.parentElement.style.transform = 'scale(1)';
+            });
+        });
+    </script>
+
+</body>
+
+</html>

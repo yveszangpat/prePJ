@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ระบบแจ้งซ่อม</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Kanit', sans-serif;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(to right, #0d6efd, #764ba2);
+            color: white;
+            min-height: 80vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 2rem;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            font-weight: bold;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+        }
+
+        /* Feature cards */
+        .feature-icon {
+            font-size: 2.5rem;
+            color: #0d6efd;
+        }
+
+        .navbar {
+            background: rgba(255, 255, 255, 0.95) !important;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            position: relative;
+            z-index: 1000;
+        }
+
+        .navbar-brand {
+            font-size: 1.5rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #f6b93b 0%, #e58e26 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .dropdown-toggle {
+            background: linear-gradient(135deg, #f6b93b 0%, #e58e26 100%);
+            border: none;
+            font-weight: 600;
+            padding: 10px 25px;
+            border-radius: 25px;
+            box-shadow: 0 4px 15px rgba(246, 185, 59, 0.4);
+            transition: all 0.3s ease;
+        }
+
+        .dropdown-toggle:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(246, 185, 59, 0.6);
+        }
+
+        .dropdown-menu {
+            border: none;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+            padding: 10px;
+            margin-top: 10px;
+        }
+
+        .dropdown-item {
+            border-radius: 10px;
+            padding: 10px 20px;
+            margin: 5px 0;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+
+        .dropdown-item:hover {
+            background: linear-gradient(135deg, #f6b93b 0%, #e58e26 100%);
+            color: white;
+            transform: translateX(5px);
+        }
+    </style>
+</head>
+
+<body class="bg-light">
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-light">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <i class="fas fa-tools me-2"></i>ระบบแจ้งซ่อม
+            </a>
+
+            <div class="d-flex">
+                <div class="dropdown">
+                    <button class="btn btn-warning dropdown-toggle" type="button" id="loginDropdown"
+                        data-bs-toggle="dropdown" aria-expanded="false">
+                        <i class="fas fa-sign-in-alt me-2"></i>เข้าสู่ระบบ
+                    </button>
+                    <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="loginDropdown">
+                        <li><a class="dropdown-item" href="/user/login">
+                                <i class="fas fa-user me-2"></i>เข้าสู่ระบบผู้แจ้ง
+                            </a></li>
+                        <li><a class="dropdown-item" href="/technician/logintech">
+                                <i class="fas fa-user-cog me-2"></i>เข้าสู่ระบบช่าง
+                            </a></li>
+                        <li><a class="dropdown-item" href="/admin/loginadmin">
+                                <i class="fas fa-user-shield me-2"></i>เข้าสู่ระบบแอดมิน
+                            </a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <h1>แจ้งซ่อมง่าย รวดเร็ว</h1>
+        <p>ส่งคำร้องขอซ่อมอุปกรณ์ภายในองค์กรของคุณได้ทันที ทีมช่างจะเข้าดำเนินการอย่างรวดเร็ว</p>
+        <a href="/user/login" class="btn btn-light btn-lg text-primary fw-bold">แจ้งซ่อมทันที <i
+                class="fas fa-paper-plane ms-2"></i></a>
+    </section>
+
+    <!-- Features Section -->
+    <section class="container py-5">
+        <h2 class="text-center fw-bold mb-5">คุณสมบัติของระบบ</h2>
+        <div class="row g-4">
+            <div class="col-md-4 text-center">
+                <i class="fas fa-clock feature-icon mb-3"></i>
+                <h5>รวดเร็ว</h5>
+                <p>แจ้งซ่อมและติดตามสถานะงานได้ทันที ไม่ต้องรอนาน</p>
+            </div>
+            <div class="col-md-4 text-center">
+                <i class="fas fa-user-shield feature-icon mb-3"></i>
+                <h5>ปลอดภัย</h5>
+                <p>ข้อมูลผู้แจ้งและงานซ่อมถูกเก็บอย่างปลอดภัย สามารถเข้าถึงได้เฉพาะผู้ที่เกี่ยวข้อง</p>
+            </div>
+            <div class="col-md-4 text-center">
+                <i class="fas fa-tools feature-icon mb-3"></i>
+                <h5>จัดการง่าย</h5>
+                <p>ทีมช่างสามารถติดตามและจัดการงานซ่อมได้อย่างเป็นระบบ</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Call to Action Section -->
+    <section class="bg-white py-5">
+        <div class="container text-center">
+            <h3 class="fw-bold mb-4">เริ่มใช้งานระบบแจ้งซ่อมได้ทันที</h3>
+            <a href="/user/login" class="btn btn-outline-primary btn-lg fw-bold">
+                <i class="fas fa-sign-in-alt me-2"></i>เข้าสู่ระบบ
+            </a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-light py-4 text-center">
+        <div class="container">
+            <small>&copy; 2025 ระบบแจ้งซ่อม. สงวนลิขสิทธิ์</small>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>
