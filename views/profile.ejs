@@ -408,145 +408,153 @@
 
         </div>
     </nav>
-
-
-
-    <div class="container profile-container">
-        <div class="profile-card">
-            <!-- Profile Header -->
-            <div class="profile-header">
-                <div class="profile-avatar">
-                    <i class="fas fa-user"></i>
-                </div>
-                <h3 class="profile-name">
-                    <%= user.name %>
-                </h3>
-                <p class="profile-role"><i class="fas fa-id-badge me-2"></i>ผู้ใช้งานระบบ</p>
-            </div>
-
-            <!-- Profile Body -->
-            <div class="profile-body">
-                <% if (alert) { %>
-                    <div class="alert alert-success">
-                        <i class="fas fa-check-circle me-2"></i>
-                        <%= alert %>
-                    </div>
-                    <% } %>
-
-                        <div class="section-title">
-                            <i class="fas fa-edit"></i>
-                            แก้ไขข้อมูลส่วนตัว
-                        </div>
-
-                        <form method="POST" action="/user/profile">
-                            <div class="row">
-                                <div class="col-md-12">
-                                    <label class="form-label">
-                                        <i class="fas fa-user"></i>ชื่อผู้ใช้
-                                    </label>
-                                    <div class="input-group">
-                                        <span class="input-group-text">
-                                            <i class="fas fa-at"></i>
-                                        </span>
-                                        <input type="text" class="form-control" value="<%= user.username %>" disabled>
-                                    </div>
-                                </div>
-
-                                <div class="col-md-12">
-                                    <label class="form-label">
-                                        <i class="fas fa-id-card"></i>ชื่อ-นามสกุล
-                                    </label>
-                                    <div class="input-group">
-                                        <span class="input-group-text">
-                                            <i class="fas fa-id-card"></i>
-                                        </span>
-                                        <input type="text" name="name" class="form-control" value="<%= user.name %>"
-                                            placeholder="กรอกชื่อ-นามสกุล" required>
-                                    </div>
-                                </div>
-
-                                <div class="col-md-12">
-                                    <label class="form-label">
-                                        <i class="fas fa-envelope"></i>อีเมล
-                                    </label>
-                                    <div class="input-group">
-                                        <span class="input-group-text">
-                                            <i class="fas fa-envelope"></i>
-                                        </span>
-                                        <input type="email" name="email" class="form-control" value="<%= user.email %>"
-                                            placeholder="example@email.com" required>
-                                    </div>
-                                </div>
-
-                                <div class="col-md-12">
-                                    <label class="form-label">
-                                        <i class="fas fa-phone"></i>เบอร์โทรศัพท์
-                                    </label>
-                                    <div class="input-group">
-                                        <span class="input-group-text">
-                                            <i class="fas fa-phone"></i>
-                                        </span>
-                                        <input type="tel" name="phone" class="form-control" value="<%= user.phone %>"
-                                            placeholder="0812345678">
-                                    </div>
-                                </div>
-
-                                <div class="col-md-12">
-                                    <label class="form-label">
-                                        <i class="fas fa-lock"></i>รหัสผ่านใหม่
-                                    </label>
-                                    <div class="input-group">
-                                        <span class="input-group-text">
-                                            <i class="fas fa-lock"></i>
-                                        </span>
-                                        <input type="password" name="password" class="form-control"
-                                            placeholder="กรอกรหัสผ่านใหม่ (ถ้าต้องการเปลี่ยน)">
-                                    </div>
-                                </div>
-                            </div>
-
-                            <div class="info-note">
-                                <i class="fas fa-info-circle"></i>
-                                <strong>หมายเหตุ:</strong> หากไม่ต้องการเปลี่ยนรหัสผ่าน ให้เว้นช่องรหัสผ่านไว้
-                            </div>
-
-                            <div class="d-flex gap-3 mt-4">
-                                <button type="submit" class="btn btn-update">
-                                    <i class="fas fa-save me-2"></i>บันทึกการเปลี่ยนแปลง
-                                </button>
-                                <a href="/user/repair" class="btn btn-back">
-                                    <i class="fas fa-arrow-left me-2"></i>กลับ
-                                </a>
-                            </div>
-                        </form>
-            </div>
+    <% if (typeof alert !=='undefined' && alert) { %>
+        <div class="alert alert-white alert-dismissible fade show mt-4" role="alert"
+            style="background-color: #fff; color: #333; border: 1px solid #ccc;">
+            <%= alert %>
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
         </div>
-    </div>
+        <% } %>
 
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-    <script>
-        // Add smooth focus animation to inputs
-        document.querySelectorAll('.form-control').forEach(input => {
-            input.addEventListener('focus', function () {
-                this.parentElement.style.transform = 'scale(1.01)';
-            });
 
-            input.addEventListener('blur', function () {
-                this.parentElement.style.transform = 'scale(1)';
-            });
-        });
 
-        // Auto hide alert after 5 seconds
-        const alert = document.querySelector('.alert');
-        if (alert) {
-            setTimeout(() => {
-                alert.style.animation = 'slideUp 0.4s ease-out reverse';
-                setTimeout(() => {
-                    alert.style.display = 'none';
-                }, 400);
-            }, 5000);
-        }
-    </script>
+            <div class="container profile-container">
+                <div class="profile-card">
+                    <!-- Profile Header -->
+                    <div class="profile-header">
+                        <div class="profile-avatar">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <h3 class="profile-name">
+                            <%= user.name %>
+                        </h3>
+                        <p class="profile-role"><i class="fas fa-id-badge me-2"></i>ผู้ใช้งานระบบ</p>
+                    </div>
+
+                    <!-- Profile Body -->
+                    <div class="profile-body">
+                        <% if (alert) { %>
+                            <div class="alert alert-success">
+                                <i class="fas fa-check-circle me-2"></i>
+                                <%= alert %>
+                            </div>
+                            <% } %>
+
+                                <div class="section-title">
+                                    <i class="fas fa-edit"></i>
+                                    แก้ไขข้อมูลส่วนตัว
+                                </div>
+
+                                <form method="POST" action="/user/profile">
+                                    <div class="row">
+                                        <div class="col-md-12">
+                                            <label class="form-label">
+                                                <i class="fas fa-user"></i>ชื่อผู้ใช้
+                                            </label>
+                                            <div class="input-group">
+                                                <span class="input-group-text">
+                                                    <i class="fas fa-at"></i>
+                                                </span>
+                                                <input type="text" class="form-control" value="<%= user.username %>"
+                                                    disabled>
+                                            </div>
+                                        </div>
+
+                                        <div class="col-md-12">
+                                            <label class="form-label">
+                                                <i class="fas fa-id-card"></i>ชื่อ-นามสกุล
+                                            </label>
+                                            <div class="input-group">
+                                                <span class="input-group-text">
+                                                    <i class="fas fa-id-card"></i>
+                                                </span>
+                                                <input type="text" name="name" class="form-control"
+                                                    value="<%= user.name %>" placeholder="กรอกชื่อ-นามสกุล" required>
+                                            </div>
+                                        </div>
+
+                                        <div class="col-md-12">
+                                            <label class="form-label">
+                                                <i class="fas fa-envelope"></i>อีเมล
+                                            </label>
+                                            <div class="input-group">
+                                                <span class="input-group-text">
+                                                    <i class="fas fa-envelope"></i>
+                                                </span>
+                                                <input type="email" name="email" class="form-control"
+                                                    value="<%= user.email %>" placeholder="example@email.com" required>
+                                            </div>
+                                        </div>
+
+                                        <div class="col-md-12">
+                                            <label class="form-label">
+                                                <i class="fas fa-phone"></i>เบอร์โทรศัพท์
+                                            </label>
+                                            <div class="input-group">
+                                                <span class="input-group-text">
+                                                    <i class="fas fa-phone"></i>
+                                                </span>
+                                                <input type="tel" name="phone" class="form-control"
+                                                    value="<%= user.phone %>" placeholder="0812345678">
+                                            </div>
+                                        </div>
+
+                                        <div class="col-md-12">
+                                            <label class="form-label">
+                                                <i class="fas fa-lock"></i>รหัสผ่านใหม่
+                                            </label>
+                                            <div class="input-group">
+                                                <span class="input-group-text">
+                                                    <i class="fas fa-lock"></i>
+                                                </span>
+                                                <input type="password" name="password" class="form-control"
+                                                    placeholder="กรอกรหัสผ่านใหม่ (ถ้าต้องการเปลี่ยน)">
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="info-note">
+                                        <i class="fas fa-info-circle"></i>
+                                        <strong>หมายเหตุ:</strong> หากไม่ต้องการเปลี่ยนรหัสผ่าน ให้เว้นช่องรหัสผ่านไว้
+                                    </div>
+
+                                    <div class="d-flex gap-3 mt-4">
+                                        <button type="submit" class="btn btn-update">
+                                            <i class="fas fa-save me-2"></i>บันทึกการเปลี่ยนแปลง
+                                        </button>
+                                        <a href="/user/repair" class="btn btn-back">
+                                            <i class="fas fa-arrow-left me-2"></i>กลับ
+                                        </a>
+                                    </div>
+                                </form>
+                    </div>
+                </div>
+            </div>
+
+            <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+            <script>
+                // Add smooth focus animation to inputs
+                document.querySelectorAll('.form-control').forEach(input => {
+                    input.addEventListener('focus', function () {
+                        this.parentElement.style.transform = 'scale(1.01)';
+                    });
+
+                    input.addEventListener('blur', function () {
+                        this.parentElement.style.transform = 'scale(1)';
+                    });
+                });
+
+                // Auto hide alert after 5 seconds
+                const alert = document.querySelector('.alert');
+                if (alert) {
+                    setTimeout(() => {
+                        alert.style.animation = 'slideUp 0.4s ease-out reverse';
+                        setTimeout(() => {
+                            alert.style.display = 'none';
+                        }, 400);
+                    }, 5000);
+                }
+            </script>
 </body>
 
 </html>
